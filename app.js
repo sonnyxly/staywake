@@ -354,7 +354,7 @@ function applyMode(animate) {
   el.body.dataset.mode = state.mode;
   el.clockView.hidden = !isClock;
   el.cdView.hidden = isClock;
-  el.edge.hidden = isClock;
+  el.edge.toggleAttribute('hidden', isClock); // SVG has no .hidden property
   el.modeBtn.textContent = isClock ? 'Countdown' : 'Clock';
   el.modeBtn.setAttribute('aria-label', isClock ? 'Switch to countdown mode (M)' : 'Switch to clock mode (M)');
   layoutKey = '';
