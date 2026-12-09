@@ -227,7 +227,8 @@ body.is-dimmed .edge-border { opacity: 0.5; }
   transform-style: preserve-3d;
   z-index: 2;
 }
-.flap-front, .flap-back { top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-card:not(.flipping) .flap { visibility: hidden; }
+.flap-front, .flap-back { top: 0; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .flap-back { transform: rotateX(180deg); }
 
 /* thin dark gap across the middle */

@@ -1,4 +1,4 @@
-const CACHE = 'staywake-v1';
+﻿const CACHE = 'staywake-v2';
 const FILES = [
   './',
   './index.html',
