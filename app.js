@@ -125,6 +125,7 @@ const el = {
   modeBtn: $('mode-btn'),
   dimBtn: $('dim-btn'),
   fsBtn: $('fullscreen-btn'),
+  fsHelp: $('fs-help'),
   formatBtn: $('format-btn'),
   ampm: $('ampm-badge'),
   date: $('date-text'),
@@ -414,7 +415,33 @@ async function requestWake() {
 const fsEnabled = () => document.fullscreenEnabled || document.webkitFullscreenEnabled;
 const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement;
 
+// Installed to the Home Screen: already running without browser bars.
+const isInstalled = () =>
+  navigator.standalone === true ||
+  matchMedia('(display-mode: standalone)').matches ||
+  matchMedia('(display-mode: fullscreen)').matches;
+
+// iPhone browsers have no Fullscreen API for pages (Apple allows it for video only),
+// so the button explains how to install instead.
+function showFullscreenHelp() {
+  const d = el.fsHelp;
+  const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!isApple) {
+    $('fs-help-steps').innerHTML =
+      '<li>Open the browser menu (<strong>⋮</strong>).</li>' +
+      '<li>Choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>' +
+      '<li>Open Staywake from the new icon.</li>';
+  }
+  if (typeof d.showModal === 'function') d.showModal();
+  else d.setAttribute('open', '');
+}
+
 function toggleFullscreen() {
+  if (!fsEnabled()) {
+    showFullscreenHelp();
+    return;
+  }
   try {
     if (fsElement()) {
       (document.exitFullscreen || document.webkitExitFullscreen).call(document);
@@ -506,7 +533,8 @@ if (!wakeSupported) {
 } else {
   setWakeUI('idle');
 }
-if (fsEnabled()) el.fsBtn.hidden = false;
+// Hide the button only when installed and the API can't do more (e.g. iPhone Home Screen app).
+if (isInstalled() && !fsEnabled()) el.fsBtn.hidden = true;
 
 sizeEdge();
 applyFormat();

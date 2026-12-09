@@ -294,3 +294,21 @@ body.is-dimmed .edge-border { opacity: 0.5; }
   .edge-rect.flash-done { animation: none; }
   .app { transition: none; }
 }
+
+/* ---------- full-screen help sheet ---------- */
+.sheet {
+  width: min(92vw, 360px);
+  padding: 22px 22px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #0e0e0e;
+  color: var(--ink);
+  font-family: var(--font);
+}
+.sheet::backdrop { background: rgba(0, 0, 0, 0.7); }
+.sheet h2 { margin: 0 0 8px; font-size: 17px; font-weight: 600; }
+.sheet p { margin: 0 0 12px; color: var(--quiet); font-size: 14px; line-height: 1.45; }
+.sheet ol { margin: 0 0 16px; padding-left: 20px; font-size: 14px; line-height: 1.6; }
+.sheet strong { font-weight: 600; color: #fff; }
+.sheet form { display: flex; justify-content: flex-end; margin: 0; }
+.sheet-close { border-color: var(--line); color: var(--ink); }

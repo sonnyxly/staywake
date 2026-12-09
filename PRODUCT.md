@@ -30,7 +30,7 @@ It keeps the screen awake without tricks: it uses the Screen Wake Lock API rathe
 - Two modes, clock (24h/12h, date) and countdown (presets, custom minutes, Start/Pause/Reset), plus Dim and Fullscreen.
 - The countdown is based on timestamps and survives a page reload, because its state is saved in localStorage.
 - Wake-lock status is always shown: awake, tap to keep awake, or not supported.
-- Implementation constraints carried over from `BRIEF.md` (current practice, not confirmed as non-negotiable): no framework, build step or dependencies; served from GitHub Pages under `/staywake/` with relative paths; one tick per second, aligned to the clock, that stops while the tab is hidden; pure black background for OLED screens.
+- Implementation constraints carried over from the original build spec (current practice, not confirmed as non-negotiable): no framework, build step or dependencies; served from GitHub Pages under `/staywake/` with relative paths; one tick per second, aligned to the clock, that stops while the tab is hidden; pure black background for OLED screens.
 - Undecided: which browsers are officially supported; whether the product will ever add features beyond clock and countdown.
 
 ## Brand Commitments
@@ -42,7 +42,7 @@ It keeps the screen awake without tricks: it uses the Screen Wake Lock API rathe
 ## Evidence on Hand
 
 - Live app: https://sonnyxly.github.io/staywake/
-- Icon: `icon.svg`. Original spec: `BRIEF.md`.
+- Icon: `icon.svg` (plus `apple-touch-icon.png` for iOS).
 - No testimonials, user counts or reviews exist. Don't invent any.
 
 ## Product Principles

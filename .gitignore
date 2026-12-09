@@ -1,0 +1,3 @@
+﻿# Local-only: original build spec, kept on disk, not published
+BRIEF.md
+node_modules/

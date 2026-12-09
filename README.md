@@ -15,7 +15,9 @@ A flip clock for your phone that keeps the screen awake, plus a countdown timer 
 
 ## Browser support
 
-Wake Lock works in current Chrome, Edge, Samsung Internet and Safari (iOS 16.4+). Where it isn't available, the clock still runs and the status says "Not supported", so you can raise your phone's auto-lock time instead.
+Wake Lock works in current Chrome, Edge, Samsung Internet and Safari (iOS 16.4+). **Full screen on iPhone:** iPhone browsers don't let websites go full screen, so tap **Full screen** and follow the steps: Share → Add to Home Screen, then open Staywake from its icon. It runs with no browser bars. Android and desktop browsers go full screen straight from the button.
+
+Where Wake Lock isn't available, the clock still runs and the status says "Not supported", so you can raise your phone's auto-lock time instead.
 
 ## Privacy
 

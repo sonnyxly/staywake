@@ -7,11 +7,12 @@
   <meta name="color-scheme" content="dark">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Staywake">
   <title>Staywake</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
@@ -31,7 +32,7 @@
       <div class="tools">
         <button type="button" class="btn" id="mode-btn" aria-label="Switch to countdown mode (M)">Countdown</button>
         <button type="button" class="btn" id="dim-btn" aria-pressed="false" aria-label="Dim display">Dim</button>
-        <button type="button" class="btn" id="fullscreen-btn" aria-pressed="false" aria-label="Toggle fullscreen" hidden>Full</button>
+        <button type="button" class="btn" id="fullscreen-btn" aria-pressed="false" aria-label="Full screen">Full screen</button>
       </div>
     </header>
 
@@ -81,6 +82,17 @@
       </section>
     </main>
   </div>
+
+  <dialog class="sheet" id="fs-help" aria-labelledby="fs-help-title">
+    <h2 id="fs-help-title">Go full screen</h2>
+    <p id="fs-help-why">This browser doesn't let websites go full screen. Install Staywake instead: it then opens with no browser bars.</p>
+    <ol id="fs-help-steps">
+      <li>Tap the <strong>Share</strong> button in the browser bar.</li>
+      <li>Choose <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
+      <li>Open Staywake from the new icon on your Home Screen.</li>
+    </ol>
+    <form method="dialog"><button class="btn sheet-close" value="close">Got it</button></form>
+  </dialog>
 
   <script type="module" src="./app.js"></script>
 </body>

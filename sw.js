@@ -1,4 +1,4 @@
-﻿const CACHE = 'staywake-v3';
+﻿const CACHE = 'staywake-v4';
 const FILES = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const FILES = [
   './time.js',
   './manifest.webmanifest',
   './icon.svg',
+  './apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (event) => {
