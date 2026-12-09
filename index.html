@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <title>Staywake</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-mode="clock">
+  <svg class="edge-border" id="edge" aria-hidden="true" focusable="false" hidden>
+    <rect class="edge-rect" id="edge-rect" x="4" y="4" rx="40" ry="40" pathLength="1000"></rect>
+  </svg>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <button type="button" class="wake" id="wake-status" data-state="idle">
+        <span class="wake-dot" aria-hidden="true"></span>
+        <span id="wake-label">Tap to keep awake</span>
+      </button>
+      <div class="tools">
+        <button type="button" class="btn" id="mode-btn" aria-label="Switch to countdown mode (M)">Countdown</button>
+        <button type="button" class="btn" id="dim-btn" aria-pressed="false" aria-label="Dim display">Dim</button>
+        <button type="button" class="btn" id="fullscreen-btn" aria-pressed="false" aria-label="Toggle fullscreen" hidden>Full</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section id="clock-view" class="view" aria-label="Clock">
+        <div class="clock-row">
+          <span class="digits" id="clk-h"></span>
+          <span class="sep" aria-hidden="true"></span>
+          <span class="digits" id="clk-m"></span>
+          <span class="secs">
+            <span class="ampm" id="ampm-badge" aria-hidden="true"></span>
+            <span class="digits small" id="clk-s"></span>
+          </span>
+        </div>
+        <div class="meta">
+          <span id="date-text" class="date"></span>
+          <button type="button" class="btn" id="format-btn" aria-label="Switch to 12-hour time">12h</button>
+        </div>
+      </section>
+
+      <section id="countdown-view" class="view" aria-label="Countdown" hidden>
+        <span class="sr-only" id="countdown-sr-label">Countdown timer</span>
+        <div class="cd-display" id="cd-display" role="timer" aria-live="off" aria-labelledby="countdown-sr-label">
+          <span class="group" id="cd-hours-group" hidden>
+            <span class="digits" id="cd-h"></span>
+            <span class="sep" aria-hidden="true"></span>
+          </span>
+          <span class="digits" id="cd-m"></span>
+          <span class="sep" aria-hidden="true"></span>
+          <span class="digits" id="cd-s"></span>
+        </div>
+
+        <div class="chips" role="group" aria-label="Duration presets">
+          <button type="button" class="chip" data-minutes="5" aria-pressed="false">5m</button>
+          <button type="button" class="chip" data-minutes="15" aria-pressed="false">15m</button>
+          <button type="button" class="chip" data-minutes="25" aria-pressed="false">25m</button>
+          <button type="button" class="chip" data-minutes="50" aria-pressed="false">50m</button>
+          <label class="sr-only" for="custom-min">Custom minutes</label>
+          <input id="custom-min" class="custom" type="number" min="1" max="999" inputmode="numeric" placeholder="Custom min">
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn" id="start-btn">Start</button>
+          <button type="button" class="btn" id="pause-btn">Pause</button>
+          <button type="button" class="btn" id="reset-btn">Reset</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
